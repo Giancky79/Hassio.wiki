@@ -48,6 +48,6 @@ le seguenti righe all'interno di configuration.yaml:
     configurator:
     title: Configurator
     icon: mdi:wrench
-    url: https://nome-scelto.duckdns.org:porta-scelta
+    url: https://nome-scelto.duckdns.org:porta-scelta/Scelta-password-2
 
 riavviare
