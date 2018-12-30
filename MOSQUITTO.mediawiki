@@ -1,0 +1,50 @@
+Per abilitare i vari dispositivi (sonoff,shelly, etc) ma anche per OWNTRACKS (se usato con mqtt, con http non 
+
+servirà), dovrete installare MOSQUITTO, ma il problema maggiore è il server, o interno o esterno. Utilizzeremo un 
+
+bridge appoggiato su cloudmqtt.
+
+MOSQUITTO va configurato così:
+
+{
+  "logins": [
+    {
+      "username": "Nome-scelto",
+      "password": "Password-scelta"
+    }
+  ],
+  "anonymous": false,
+  "customize": {
+    "active": false, se usate server interno
+    "active": true, se usate server interno e cloudmqtt
+    "folder": "mosquitto" 
+  },
+  "certfile": "fullchain.pem",
+  "keyfile": "privkey.pem"
+}
+
+Se avete scelto la via dell' MQTT con cloudmqtt, dovrete mettere "active": true. Nella cartella di rete "share", 
+
+troverete una cartella chiamata "mosquitto", se non c'è createla ed inserite all'interno un file con nome a scelta 
+
+ed estensione .conf inserendo all'interno:
+
+   connection cloudmqtt
+   address server.cloudmqtt:porta-ssl
+   topic # in
+   try_private true
+   notifications false
+   start_type automatic
+   remote_clientid id-inventato
+   remote_username utenza creata su cloudmqtt
+   remote_password password creata su cloudmqtt
+   keepalive_interval 300
+   cleansession true
+   bridge_protocol_version mqttv311
+   local_clientid hass
+   bridge_cafile /etc/ssl/certs/ca-certificates.crt
+   bridge_insecure false
+
+In ogni caso su https://www.saggiamente.com/2018/06/guida-come-tracciare-la-posizione-degli-smartphone-su-home-
+
+assistant-con-gps-e-wi-fi/ troverete un ottima guida su come attivare profilo su cloudmqtt
