@@ -1,8 +1,10 @@
-Per abilitare i vari dispositivi (sonoff,shelly, etc) ma anche per OWNTRACKS (se usato con mqtt, con http non 
+Per abilitare i vari dispositivi (sonoff,shelly, etc) ma anche per OWNTRACKS (se usato con mqtt, 
 
-servirà), dovrete installare MOSQUITTO, ma il problema maggiore è il server, o interno o esterno. Utilizzeremo un 
+con http non servirà), dovrete installare MOSQUITTO, ma il problema maggiore è il server, 
 
-bridge appoggiato su cloudmqtt.
+o interno o esterno. 
+
+Utilizzeremo un bridge appoggiato su cloudmqtt.
 
 MOSQUITTO va configurato così:
 
