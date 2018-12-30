@@ -1,5 +1,8 @@
 Benvenuti in Hassio wiki!
 
-Se scaricate HA (Home Assistant) come docker, troverete hass.io come voce, ed all'interno add-on. 
+Se scaricate HA (Home Assistant) come docker, troverete hass.io come voce
+
+
+, ed all'interno add-on. 
 
 Attivate ssh, samba, configurator, mosquitto, duckdns. 
