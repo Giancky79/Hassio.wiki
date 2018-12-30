@@ -1,1 +1,32 @@
 Una volta attivato SSH come add-on dovrete configurarlo per usarlo con una key univoca di protezione ed una password
+
+sotto macos nel terminale digitate:
+
+ssh-keygen -b 4096
+
+verrà richiesta la cartella dove salvare i file generati:
+
+/Users/yourname/.ssh/id_rsa (lasciate questa di default)
+
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+
+inserite una password di vostra scelta:
+ripeterla:
+
+(la password sarà la stessa che riporterete nell'add-on ssh di hassio)
+
+andate nella cartella che avete lasciato (o cambiato) di default:
+
+/Users/yourname/.ssh/id_rsa (esempio)
+
+aprite il file id_rsa.pub e copiate tutta la stringa interna e copiatela nel file di configurazione di ssh in HA 
+
+{
+  "authorized_keys": [
+    "ssh-rsa stringa completa"
+  ],
+  "password": "creata precedentemente"
+}
+
+Questo vi aiuterà a capire dove è avvenuto l'errore in HA se non si avvia
