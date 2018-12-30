@@ -25,9 +25,11 @@ MOSQUITTO va configurato così:
 
 Utilizzeremo un bridge se avete scelto la via dell' MQTT con cloudmqtt. 
 
-Dovrete mettere "active": true e nella cartella di rete "share", troverete una cartella chiamata "mosquitto", se 
+Dovrete mettere "active": true e nella cartella di rete "share", troverete una cartella 
 
-non c'è createla ed inserite all'interno un file con nome a scelta ed estensione .conf inserendo all'interno:
+chiamata "mosquitto", se non c'è createla ed inserite all'interno 
+
+un file con nome a scelta ed estensione .conf inserendo all'interno:
 
    connection cloudmqtt
    address server.cloudmqtt:porta-ssl
