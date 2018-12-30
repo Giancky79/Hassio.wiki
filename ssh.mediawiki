@@ -1,1 +1,1 @@
-ssh
+Una volta attivato SSH come add-on dovrete configurarlo per usarlo con una key univoca di protezione ed una password
