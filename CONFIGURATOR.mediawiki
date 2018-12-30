@@ -1,3 +1,41 @@
 Grazie a configurator, avrete tutto quello che vi serve per aggiungere ogni componente, automatismo e script 
 
-creati dentro HA, verificando in tempo reale se avete configurato male qualcosa, 
+creati dentro HA, verificando in tempo reale se avete configurato male qualcosa.
+
+Però, a volte, configurator potrebbe toppare, per questo vi consiglio di attivare anche samba.
+
+Configurator va configurato così:
+
+{
+  "username": "Scelta-utenza-admin",
+  "password": "Scelta-password",
+  "ssl": true, (solo se avete attivato duckdns)
+  "certfile": "fullchain.pem",
+  "keyfile": "privkey.pem",
+  "allowed_networks": [
+    "10.0.0.0/16",
+    "192.168.0.0/16",
+    "172.30.0.0/16"
+  ],
+  "banned_ips": [
+    "8.8.8.8"
+  ],
+  "banlimit": 0,
+  "ignore_pattern": [
+    "__pycache__"
+  ],
+  "dirsfirst": false,
+  "enforce_basepath": false,
+  "notify_service": "persistent_notification.create",
+  "sesame": "Scelta-password-2"
+}
+
+una volta salvato ed avviato potrete accedere con 
+
+![alt text](https://github.com/Giancky79/Hassio/blob/master/image/Schermata%202018-12-30%20alle%2015.42.32.png)
+
+Nella pagina nuova inserite alla fine dell'indirizzo http(s)......./Scelta-password-2
+
+Vi verrà richiesta il nome utente (Scelta-utenza-admin) e password (Scelta-password), scelti precedentemente.
+
+Buona configurazione
