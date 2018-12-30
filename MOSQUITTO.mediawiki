@@ -47,6 +47,7 @@ ed estensione .conf inserendo all'interno:
    bridge_cafile /etc/ssl/certs/ca-certificates.crt
    bridge_insecure false
 
-In ogni caso su https://www.saggiamente.com/2018/06/guida-come-tracciare-la-posizione-degli-smartphone-su-home-
+In ogni caso su 
+[[https://www.saggiamente.com/2018/06/guida-come-tracciare-la-posizione-degli-smartphone-su-home-assistant-con-gps-e-wi-fi/]]
 
-assistant-con-gps-e-wi-fi/ troverete un ottima guida su come attivare profilo su cloudmqtt
+troverete un ottima guida su come attivare profilo su cloudmqtt
