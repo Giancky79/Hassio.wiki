@@ -32,7 +32,7 @@ Configurator va configurato così:
 
 una volta salvato ed avviato potrete accedere con 
 
-![](https://github.com/Giancky79/Hassio/blob/master/image/Schermata%202018-12-30%20alle%2015.42.32.png)
+[[https://github.com/Giancky79/Hassio/blob/master/image/Schermata%202018-12-30%20alle%2015.42.32.png|alt=octocat]]
 
 Nella pagina nuova inserite alla fine dell'indirizzo http(s)......./Scelta-password-2
 
