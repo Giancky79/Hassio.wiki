@@ -2,7 +2,10 @@ Benvenuti in Hassio wiki!
 
 Se scaricate HA (Home Assistant) come docker, troverete hass.io come voce
 
+[[https://github.com/Giancky79/Hassio/blob/master/image/Schermata%202018-12-30%20alle%2020.29.19.png|alt=octocat]]
 
-, ed all'interno add-on. 
+ed all'interno add-on
+
+[[https://github.com/Giancky79/Hassio/blob/master/image/Schermata%202018-12-30%20alle%2020.29.34.png|alt=octocat]]
 
 Attivate ssh, samba, configurator, mosquitto, duckdns. 
