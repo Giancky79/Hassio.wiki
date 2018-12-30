@@ -1,1 +1,7 @@
-SAMBA
+Una volta attivato Samba, potrete accedere alla cartella config, dove troverete tutti i file generati da HA e 
+
+poter modificare in caso di errore.
+
+Molti preferiscono modificare i file da qua, io preferisco configurator, 
+
+
