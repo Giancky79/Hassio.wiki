@@ -1,6 +1,6 @@
-Grazie a configurator, avrete tutto quello che vi serve per aggiungere ogni componente, automatismo e script 
+Grazie a configurator, avrete tutto quello che vi serve per aggiungere ogni componente, automatismo 
 
-creati dentro HA, verificando in tempo reale se avete configurato male qualcosa.
+e script creati dentro HA, verificando in tempo reale se avete configurato male qualcosa.
 
 Però, a volte, configurator potrebbe toppare, per questo vi consiglio di attivare anche samba.
 
