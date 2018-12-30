@@ -1,0 +1,31 @@
+Attraverso l'add-on DUCKDNS e attivando un account su duckdns.org, potrete accedere dall'esterno, al vostro server 
+
+configurandolo così:
+
+{
+  "lets_encrypt": {
+    "accept_terms": true,
+    "certfile": "fullchain.pem",
+    "keyfile": "privkey.pem"
+  },
+  "token": "generato-da-duckdns",
+  "domains": [
+    "dominio-creato-senza-https.duckdns.org"
+  ],
+  "seconds": 300
+}
+
+Prima di riavviare, controllate l'esito dell'operazione se è andata a buon fine, in caso positivo potrete
+
+accedere attraverso l'app su IOS abilitando sotto configuration.yaml la funzione:
+ 
+
+http:
+  base_url: https://dominio-creato.duckdns.org
+  api_password: Password-scelta
+  server_port: 8123 (porta-di-default)
+  ssl_certificate: /ssl/fullchain.pem
+  ssl_key: /ssl/privkey.pem
+  cors_allowed_origins:
+    - https://google.com
+    - https://home-assistant.io
