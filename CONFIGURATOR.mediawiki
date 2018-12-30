@@ -39,3 +39,15 @@ Nella pagina nuova inserite alla fine dell'indirizzo http(s)......./Scelta-passw
 Vi verrà richiesta il nome utente (Scelta-utenza-admin) e password (Scelta-password), scelti precedentemente.
 
 Buona configurazione
+
+Bonus: se volete avere all'interno dell'interfaccia di HA configurator, vi basterà aggiungere
+
+le seguenti righe all'interno di configuration.yaml:
+
+  panel_iframe:
+    configurator:
+    title: Configurator
+    icon: mdi:wrench
+    url: https://nome-scelto.duckdns.org:porta-scelta
+
+riavviare
