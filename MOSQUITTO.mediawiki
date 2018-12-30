@@ -4,8 +4,6 @@ con http non servirà), dovrete installare MOSQUITTO, ma il problema maggiore è
 
 o interno o esterno. 
 
-Utilizzeremo un bridge appoggiato su cloudmqtt.
-
 MOSQUITTO va configurato così:
 
 {
@@ -25,11 +23,11 @@ MOSQUITTO va configurato così:
   "keyfile": "privkey.pem"
 }
 
-Se avete scelto la via dell' MQTT con cloudmqtt, dovrete mettere "active": true. Nella cartella di rete "share", 
+Utilizzeremo un bridge se avete scelto la via dell' MQTT con cloudmqtt. 
 
-troverete una cartella chiamata "mosquitto", se non c'è createla ed inserite all'interno un file con nome a scelta 
+Dovrete mettere "active": true e nella cartella di rete "share", troverete una cartella chiamata "mosquitto", se 
 
-ed estensione .conf inserendo all'interno:
+non c'è createla ed inserite all'interno un file con nome a scelta ed estensione .conf inserendo all'interno:
 
    connection cloudmqtt
    address server.cloudmqtt:porta-ssl
