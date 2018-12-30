@@ -1,7 +1,24 @@
 Una volta attivato Samba, potrete accedere alla cartella config, dove troverete tutti i file generati da HA e 
 
-poter modificare in caso di errore.
+poter modificare in caso di errore. Molti preferiscono modificare i file da qua, io preferisco configurator, 
 
-Molti preferiscono modificare i file da qua, io preferisco configurator, 
+allora perchè attivarli entrambi? Semplice, a volte configurator potrebbe non giudicare le cose come dovrebbe e 
 
+qui samba aiuta per recuperare
+
+Una volta installato l'add-on samba va configurato cosi:
+
+{
+  "workgroup": "Scelta-nome-gruppo",
+  "username": "Nome-utente",
+  "password": "Scelta-password",
+  "interface": "eth0",
+  "allow_hosts": [
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16"
+  ]
+}
+
+salvate ed avviate per accedere  
 
