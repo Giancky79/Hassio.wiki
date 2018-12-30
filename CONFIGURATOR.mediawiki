@@ -36,9 +36,9 @@ una volta salvato ed avviato potrete accedere con
 
 Nella pagina nuova inserite alla fine dell'indirizzo http(s)......./Scelta-password-2
 
-Vi verrà richiesta il nome utente (Scelta-utenza-admin) e password (Scelta-password), scelti precedentemente.
+Vi verrà richiesto il nome utente (Scelta-utenza-admin) e password (Scelta-password), 
 
-Buona configurazione
+scelti precedentemente, buona configurazione.
 
 Bonus: se volete avere all'interno dell'interfaccia di HA configurator, vi basterà aggiungere
 
