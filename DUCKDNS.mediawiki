@@ -15,9 +15,11 @@ configurandolo così:
   "seconds": 300
 }
 
-Prima di riavviare, controllate l'esito dell'operazione se è andata a buon fine, in caso positivo potrete
+Prima di riavviare, controllate l'esito dell'operazione se è andata a buon fine, 
 
-accedere attraverso l'app su IOS abilitando sotto configuration.yaml la funzione:
+in caso positivo potrete accedere attraverso l'app su IOS 
+
+abilitando sotto configuration.yaml la funzione:
  
 
 http:
