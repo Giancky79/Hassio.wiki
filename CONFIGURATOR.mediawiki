@@ -17,6 +17,7 @@ Configurator va configurato così:
   "allowed_networks": [
     "10.0.0.0/16",
     "192.168.0.0/16",
+    "192.168.1.0/16",
     "172.30.0.0/16"
   ],
   "banned_ips": [
