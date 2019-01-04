@@ -11,13 +11,12 @@ Configurator va configurato così:
 {
   "username": "Scelta-utenza-admin",
   "password": "Scelta-password",
-  "ssl": true, (solo se avete attivato duckdns)
+  "ssl": true, (solo se avete attivato duckdns, altrimenti lasciate false)
   "certfile": "fullchain.pem",
   "keyfile": "privkey.pem",
   "allowed_networks": [
     "10.0.0.0/16",
     "192.168.0.0/16",
-    "192.168.1.0/16",
     "172.30.0.0/16"
   ],
   "banned_ips": [
