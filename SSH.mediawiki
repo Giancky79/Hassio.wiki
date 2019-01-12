@@ -18,7 +18,7 @@ ripeterla:
 
 andate nella cartella che avete lasciato (o cambiato) di default:
 
-/Users/yourname/.ssh/id_rsa (esempio)
+/Users/yourname/.ssh/ (esempio)
 
 aprite il file id_rsa.pub e copiate tutta la stringa interna e copiatela nel file di configurazione di ssh in HA 
 
