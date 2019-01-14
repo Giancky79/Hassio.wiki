@@ -26,7 +26,7 @@ MOSQUITTO va configurato così:
 Inoltre in configuration.yaml va attivato con 
 
 mqtt:
-  broker: core-broker
+  broker: core-mosquitto
   port: 1883
   username: create la stessa messa in mosquitto add-on
   password: create la stessa messa in mosquitto add-on
