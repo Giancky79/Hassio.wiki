@@ -23,6 +23,14 @@ MOSQUITTO va configurato così:
   "keyfile": "privkey.pem"
 }
 
+Inoltre in configuration.yaml va attivato con 
+
+mqtt:
+  broker: core-broker
+  port: 1883
+  username: create la stessa messa in mosquitto add-on
+  password: create la stessa messa in mosquitto add-on
+
 Utilizzeremo un bridge se avete scelto la via dell' MQTT con cloudmqtt. 
 
 Dovrete mettere "active": true e nella cartella di rete "share", troverete una cartella 
