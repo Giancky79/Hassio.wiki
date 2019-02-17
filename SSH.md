@@ -63,4 +63,10 @@ aprite il file public key e copiate tutta la stringa interna ed inseritela nel f
   "password": "creata precedentemente"
 }
 
-Questo vi aiuterà a capire dove è avvenuto l'errore in HA se non si avvia
+SSH vi aiuterà a capire dove è avvenuto l'errore in HA se non si avvia 
+
+per accedere su terminale macos digitate "ssh root@ip-HA"
+
+per accedere da windows con putty [guida-ssh](https://www.digitalocean.com/docs/droplets/how-to/connect-with-ssh/putty/)
+ 
+attraverso il comando "hassio ha logs"
