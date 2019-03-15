@@ -7,7 +7,7 @@ echo "deb http://download.proxmox.com/debian/pve stretch pve-no-subscription" > 
 ## Remove startup message
 sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
 
-Formattare disco da terminale in proxmox:
+## Formattare disco da terminale in proxmox:
 
 fdisk -l
 
