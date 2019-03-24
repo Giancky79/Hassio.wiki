@@ -23,13 +23,13 @@ MOSQUITTO va configurato così:
   "keyfile": "privkey.pem"
 }
 
-Inoltre in configuration.yaml va attivato con 
+salvate ed eseguite START, se viene attivato, riavviate.
 
-mqtt:
-  broker: core-mosquitto
-  port: 1883
-  username: create la stessa messa in mosquitto add-on
-  password: create la stessa messa in mosquitto add-on
+Una volta rientrati in Home Assistant, sotto integrazioni, in alto troverete mqtt,
+
+selezionate configura, spuntate il quadrato, submit e finish. 
+
+Riavviate e avrete il vostro mqtt attivo
 
 Utilizzeremo un bridge se avete scelto la via dell' MQTT con cloudmqtt. 
 
@@ -60,3 +60,5 @@ In ogni caso su
 [[https://www.saggiamente.com/2018/06/guida-come-tracciare-la-posizione-degli-smartphone-su-home-assistant-con-gps-e-wi-fi/]]
 
 troverete un ottima guida su come attivare profilo su cloudmqtt
+
+Altrimenti vi consiglio traccar come addon
