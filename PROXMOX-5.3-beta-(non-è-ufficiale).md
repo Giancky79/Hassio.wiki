@@ -9,9 +9,14 @@
 
 # Aggiungere e formattare disco con proxmox: (provare metodo c)
 
-1. ### trovate hdd da formattare
+1. ### 
 
-fdisk -l
+apt policy parted
+
+apt install parted
+
+parted /dev/sdb mklabel gpt
+
 
 2. ### cancellare partizioni
 
@@ -21,70 +26,50 @@ cfdisk /dev/sdx (x per partizione)
 
 ***
 
-* New - Specify size in M-G-T (scegliere una lettera M(b),G(b),T(b))
-
-* Type - Linux filesystem
+* 
 
 * Write
 
 * Quit
 
 ***
-partprobe
-
-### metodo a
-
-cfdisk /dev/sdb
-
-mkfs.ext4 /dev/sdb1
-
-mkdir /backupvm
-
-mount -t ext4 /dev/sdb1 /backupvm
-
-pvcreate --metadatasize 250k -y -ff /dev/sdb1
-
-vgcreate data /dev/sdb2
-
-### metodo b
-
 sgdisk -N 1 /dev/sdb
 
-pvcreate --metadatasize 250k -y -ff /dev/sdb1
+pvcreate /dev/sdb1
 
 pvscan 
 
-vgcreate vmdata /dev/sdb1
+vgcreate storage /dev/sdb1
 
-lvcreate roldy --name snookicoco /dev/sdb1 -L 200MB
+lvcreate storage --name extra /dev/sdb1 -L 100G
 
-mkfs.xfs /dev/roldy/snookicoco
+mkfs.(scegliere tipo di filesystem)  /dev/storage/extra
 
-mkdir /snookicoco
+***
+* Filesystem	Description
+* ext2	        High performance for fixed disk and removable media
+* ext3	        Journaling version of ext2
+* ext4	        Supports larger files and file system sizes
+* vfat	        MS-DOS file system useful when sharing files between Windows and Linux
+* XFS	        High-performance journaling file system
+* Btrfs	        Addresses scalability requirements of large storage systems
+***
+
+lsblk -fs
+
+mkdir /iso
 
 blkid
 
-vi /etc/fstab
+UUID="inserire uuid" /iso xfs defaults 0 2
 
-df -hk | grep snookicoco
+nano /etc/fstab
+
+df -hk | grep iso
 
 lvextend -L +500M /dev/coco/chops
 
-### metodo c <------- testare questo
-
 https://unixminx.wordpress.com/2014/09/25/how-to-create-lvm-using-pvcreate-vgcreate-lvcreate-and-lvextend-commands/
-***
-provare gui
-
-pvcreate /dev/sdx1
-
-pvscan
-
-vgcreate storage /dev/sdx1
-
-partire da qui
-***
-lvcreate storage --name extra /dev/sdx1 -L 50G
 
 mkfs.xfs (o altri formati es. ext4) /dev/storage/extra
 
@@ -122,30 +107,3 @@ lvcreate -L 498G(scegliere spazio) -n data pve
 lvconvert --type thin-pool pve/data
 
 ***
-# attraverso il comando:
-
-mkfs.ext4 /dev/sdx1 (x il vostro hdd da formattare, in questo caso ext4)
-
-# differenze di Filesystem:
-
-***
-* Filesystem	Description
-* ext2	        High performance for fixed disk and removable media
-* ext3	        Journaling version of ext2
-* ext4	        Supports larger files and file system sizes
-* vfat	        MS-DOS file system useful when sharing files between Windows and Linux
-* XFS	        High-performance journaling file system
-* Btrfs	        Addresses scalability requirements of large storage systems
-***
-
-formattiamo con mkfs.ext4 -L nome /dev/sdx1
-
-una volta creato, passiamo all'inserimento in proxmox
-
-da terminale digitate 
-
-pvcreate /dev/sdb1
-
-vgcreate Data-Storage (va bene qualsiasi nome) /dev/sdb1
-
-Inseriam
