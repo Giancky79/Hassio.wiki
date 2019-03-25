@@ -102,13 +102,16 @@ df -hk | grep (nome dir)
 
 ***
 vgextend storage /dev/sdx1
-(aggiungere spazio, senza ricreare sdx1)
 
 lvextend -L +500M /dev/storage/extra
 (aggiungere spazio sotto-directory)
 
 e2label /dev/<disco-o-partizione> Debian
 (aggiungere nome disco/partizione solo con estensione ext)
+
+vgdisplay
+
+lvdisplay
 
 ***
 
