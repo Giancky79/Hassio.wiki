@@ -57,13 +57,15 @@ mkfs.(scegliere tipo di filesystem)  /dev/storage/extra
 
 lsblk -fs
 
-mkdir /iso
+mkdir /mnt/iso
 
 blkid
 
-UUID="inserire uuid" /iso xfs defaults 0 2
+UUID="inserire uuid" /mnt/iso xfs defaults 0 2
 
 nano /etc/fstab
+
+mount -a
 
 df -hk | grep iso
 
