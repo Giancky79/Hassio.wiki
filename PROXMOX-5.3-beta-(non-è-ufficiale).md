@@ -43,6 +43,29 @@ pvcreate --metadatasize 250k -y -ff /dev/sdb1
 
 vgcreate data /dev/sdb2
 
+metodo b
+sgdisk -N 1 /dev/sdb
+
+pvcreate --metadatasize 250k -y -ff /dev/sdb1
+
+pvscan 
+
+vgcreate vmdata /dev/sdb1
+
+lvcreate roldy --name snookicoco /dev/sdb1 -L 200MB
+
+mkfs.xfs /dev/roldy/snookicoco
+
+mkdir /snookicoco
+
+blkid
+
+vi /etc/fstab
+
+df -hk | grep snookicoco
+
+lvextend -L +500M /dev/coco/chops
+
 # creare partizione lvm-thin
 
 lvcreate -L 498G(scegliere spazio) -n data pve
