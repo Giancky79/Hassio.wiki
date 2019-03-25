@@ -75,11 +75,13 @@ lvextend -L +500M /dev/coco/chops
 https://unixminx.wordpress.com/2014/09/25/how-to-create-lvm-using-pvcreate-vgcreate-lvcreate-and-lvextend-commands/
 ***
 provare gui
+
 pvcreate /dev/sdx1
 
 pvscan
 
 vgcreate storage /dev/sdx1
+
 partire da qui
 ***
 lvcreate storage --name extra /dev/sdx1 -L 50G
