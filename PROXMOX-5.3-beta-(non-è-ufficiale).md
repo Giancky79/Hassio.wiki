@@ -29,7 +29,9 @@ cfdisk /dev/sdx (x per partizione)
 * Quit
 
 ***
-metodo a
+partprobe
+
+### metodo a
 
 cfdisk /dev/sdb
 
@@ -43,7 +45,8 @@ pvcreate --metadatasize 250k -y -ff /dev/sdb1
 
 vgcreate data /dev/sdb2
 
-metodo b
+### metodo b
+
 sgdisk -N 1 /dev/sdb
 
 pvcreate --metadatasize 250k -y -ff /dev/sdb1
@@ -65,6 +68,46 @@ vi /etc/fstab
 df -hk | grep snookicoco
 
 lvextend -L +500M /dev/coco/chops
+
+### metodo c <------- testare questo
+
+https://unixminx.wordpress.com/2014/09/25/how-to-create-lvm-using-pvcreate-vgcreate-lvcreate-and-lvextend-commands/
+***
+provare gui
+pvcreate /dev/sdx1
+
+pvscan
+
+vgcreate storage /dev/sdx1
+partire da qui
+***
+lvcreate storage --name extra /dev/sdx1 -L 50G
+
+mkfs.xfs (o altri formati es. ext4) /dev/storage/extra
+
+mkdir /iso
+
+blkid
+
+vi /etc/fstab
+
+UUID="(mettere uuid dove creata dir)" /(nome dir) (formattazione) defaults (hdd) 0 2
+
+mount -a
+
+df -hk | grep (nome dir)
+
+***
+vgextend storage /dev/sdx1
+(aggiungere spazio, senza ricreare sdx1)
+
+lvextend -L +500M /dev/storage/extra
+(aggiungere spazio sotto-directory)
+
+e2label /dev/<disco-o-partizione> Debian
+(aggiungere nome disco/partizione solo con estensione ext)
+
+***
 
 # creare partizione lvm-thin
 
