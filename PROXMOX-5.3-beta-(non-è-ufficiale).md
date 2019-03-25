@@ -7,7 +7,8 @@
 # Remove startup message
 * sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
 
-# Aggiungere e formattare disco da terminale in proxmox:
+# Aggiungere e formattare disco con proxmox: (provare punto c)
+
 1. ### trovate hdd da formattare
 
 fdisk -l
