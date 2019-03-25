@@ -1,21 +1,24 @@
-## Disable Commercial Repo
+# Disable Commercial Repo
 * sed -i "s/^deb/\#deb/" /etc/apt/sources.list.d/pve-enterprise.list
 
-## Add PVE Community Repo
+# Add PVE Community Repo
 * echo "deb http://download.proxmox.com/debian/pve stretch pve-no-subscription" > /etc/apt/sources.list.d/pve-no-enterprise.list
 
-## Remove startup message
+# Remove startup message
 * sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
 
-## Aggiungere e formattare disco da terminale in proxmox:
+# Aggiungere e formattare disco da terminale in proxmox:
+1. ### trovate hdd da formattare
 
 fdisk -l
 
-# trovate hdd da formattare
+2. ### cancellare partizioni
 
 cfdisk /dev/sdx (x per partizione)
 
-# selezionare per hdd nuovo
+3. ### selezionare per hdd nuovo
+
+***
 
 * New - Specify size in M-G-T (scegliere una lettera M(b),G(b),T(b))
 
@@ -25,6 +28,28 @@ cfdisk /dev/sdx (x per partizione)
 
 * Quit
 
+***
+metodo a
+
+cfdisk /dev/sdb
+
+mkfs.ext4 /dev/sdb1
+
+mkdir /backupvm
+
+mount -t ext4 /dev/sdb1 /backupvm
+
+pvcreate --metadatasize 250k -y -ff /dev/sdb1
+
+vgcreate data /dev/sdb2
+
+# creare partizione lvm-thin
+
+lvcreate -L 498G(scegliere spazio) -n data pve
+
+lvconvert --type thin-pool pve/data
+
+***
 # attraverso il comando:
 
 mkfs.ext4 /dev/sdx1 (x il vostro hdd da formattare, in questo caso ext4)
@@ -51,4 +76,4 @@ pvcreate /dev/sdb1
 
 vgcreate Data-Storage (va bene qualsiasi nome) /dev/sdb1
 
-Inseriamo
+Inseriam
