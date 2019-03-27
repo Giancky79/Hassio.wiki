@@ -40,7 +40,7 @@
 
   > lsblk -fs (controllo della scelta filesystem)
 
-  > mkdir /storage/extra/iso
+  > mkdir /mnt/iso
 
   > blkid
 
@@ -48,7 +48,7 @@
 
   > nano /etc/fstab
 
-  > UUID="inserire uuid" /storage/extra/iso ext4 defaults 0 2 (cambiare tipo formattazione)
+  > UUID="inserire uuid" /mnt/iso ext4 defaults 0 2 (cambiare tipo formattazione)
 
   > mount -a (per montare senza avviare)
 
@@ -84,3 +84,5 @@
 
 ***
 https://forum.proxmox.com/threads/create-an-additional-lvm-thin-disk.38733/
+
+https://forum.level1techs.com/t/adding-a-second-hdd-to-proxmox/116019/4
