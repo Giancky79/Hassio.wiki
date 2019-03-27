@@ -9,41 +9,23 @@
 
 # Aggiungere e formattare disco con proxmox: (provare metodo c)
 
-1. ### 
+1. ### Partenza con un hdd vuoto (ad esempio sdb)
 
-apt policy parted
-
-apt install parted
-
-parted /dev/sdb mklabel gpt
-
-
-2. ### cancellare partizioni
-
-cfdisk /dev/sdx (x per partizione)
-
-3. ### selezionare per hdd nuovo
-
-***
-
-* 
-
-* Write
-
-* Quit
-
-***
 sgdisk -N 1 /dev/sdb
 
-pvcreate /dev/sdb1
+2. ### creare sdb1
+
+pvcreate --metadatasize 250k -y -ff /dev/sdb1
 
 pvscan 
 
 vgcreate storage /dev/sdb1
+(storage - nome qualsiasi)
 
-lvcreate storage --name extra /dev/sdb1 -L 100G
+3. ### creare spazio
+lvcreate storage --name extra /dev/sdb1 -L 100G (extra - nome qualsiasi, 100G - dimensione qualsiasi)
 
-mkfs.(scegliere tipo di filesystem)  /dev/storage/extra
+mkfs.ext4 /dev/storage/extra (ext4 - qualsiasi filesystem)  
 
 ***
 * Filesystem	Description
@@ -55,46 +37,37 @@ mkfs.(scegliere tipo di filesystem)  /dev/storage/extra
 * Btrfs	        Addresses scalability requirements of large storage systems
 ***
 
-lsblk -fs
+lsblk -fs (controllo della scelta filesystem)
 
-mkdir /mnt/iso
+mkdir /storage/extra/iso
 
 blkid
 
-UUID="inserire uuid" /mnt/iso xfs defaults 0 2
+copiare UUID dir creata
 
 nano /etc/fstab
 
-mount -a
+UUID="inserire uuid" /storage/extra/iso ext4 defaults 0 2 (cambiare tipo formattazione)
 
-df -hk | grep iso
+mount -a (per montare senza avviare)
+
+df -hk | grep (dir da verificare)
+
+
+
+
+
 
 lvextend -L +500M /dev/coco/chops
 
 https://unixminx.wordpress.com/2014/09/25/how-to-create-lvm-using-pvcreate-vgcreate-lvcreate-and-lvextend-commands/
 
-mkfs.xfs (o altri formati es. ext4) /dev/storage/extra
-
-mkdir /iso
-
-blkid
-
-vi /etc/fstab
-
-UUID="(mettere uuid dove creata dir)" /(nome dir) (formattazione) defaults (hdd) 0 2
-
-mount -a
-
-df -hk | grep (nome dir)
 
 ***
 vgextend storage /dev/sdx1
 
 lvextend -L +500M /dev/storage/extra
 (aggiungere spazio sotto-directory)
-
-e2label /dev/<disco-o-partizione> Debian
-(aggiungere nome disco/partizione solo con estensione ext)
 
 vgdisplay
 
