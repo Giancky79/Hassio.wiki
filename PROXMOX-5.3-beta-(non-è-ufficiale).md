@@ -1,31 +1,31 @@
 # Disable Commercial Repo
-* sed -i "s/^deb/\#deb/" /etc/apt/sources.list.d/pve-enterprise.list
+      * sed -i "s/^deb/\#deb/" /etc/apt/sources.list.d/pve-enterprise.list
 
 # Add PVE Community Repo
-* echo "deb http://download.proxmox.com/debian/pve stretch pve-no-subscription" > /etc/apt/sources.list.d/pve-no-enterprise.list
+      * echo "deb http://download.proxmox.com/debian/pve stretch pve-no-subscription" > /etc/apt/sources.list.d/pve-no-enterprise.list
 
 # Remove startup message
-* sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
+      * sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
 
 # Aggiungere e formattare disco con proxmox: (provare metodo c)
 
 1. ### Partenza con un hdd vuoto (ad esempio sdb)
 
-sgdisk -N 1 /dev/sdb
+  sgdisk -N 1 /dev/sdb
 
 2. ### creare sdb1
 
-pvcreate --metadatasize 250k -y -ff /dev/sdb1
+  pvcreate --metadatasize 250k -y -ff /dev/sdb1
 
-pvscan 
+  pvscan 
 
-vgcreate storage /dev/sdb1
-(storage - nome qualsiasi)
+  vgcreate storage /dev/sdb1
+  (storage - nome qualsiasi)
 
 3. ### creare spazio
-lvcreate storage --name extra /dev/sdb1 -L 100G (extra - nome qualsiasi, 100G - dimensione qualsiasi)
+  lvcreate storage --name extra /dev/sdb1 -L 100G (extra - nome qualsiasi, 100G - dimensione qualsiasi)
 
-mkfs.ext4 /dev/storage/extra (ext4 - qualsiasi filesystem)  
+  mkfs.ext4 /dev/storage/extra (ext4 - qualsiasi filesystem)  
 
 ***
 * Filesystem	Description
@@ -37,48 +37,48 @@ mkfs.ext4 /dev/storage/extra (ext4 - qualsiasi filesystem)
 * Btrfs	        Addresses scalability requirements of large storage systems
 ***
 
-lsblk -fs (controllo della scelta filesystem)
+  lsblk -fs (controllo della scelta filesystem)
 
-mkdir /storage/extra/iso
+  mkdir /storage/extra/iso
 
-blkid
+  blkid
 
-copiare UUID dir creata
+  copiare UUID dir creata
 
-nano /etc/fstab
+  nano /etc/fstab
 
-UUID="inserire uuid" /storage/extra/iso ext4 defaults 0 2 (cambiare tipo formattazione)
+  UUID="inserire uuid" /storage/extra/iso ext4 defaults 0 2 (cambiare tipo formattazione)
 
-mount -a (per montare senza avviare)
+  mount -a (per montare senza avviare)
 
-df -hk | grep (dir da verificare)
-
-
+  df -hk | grep (dir da verificare)
 
 
 
 
-lvextend -L +500M /dev/coco/chops
 
-https://unixminx.wordpress.com/2014/09/25/how-to-create-lvm-using-pvcreate-vgcreate-lvcreate-and-lvextend-commands/
+
+  lvextend -L +500M /dev/coco/chops
+
+  https://unixminx.wordpress.com/2014/09/25/how-to-create-lvm-using-pvcreate-vgcreate-lvcreate-and-lvextend-commands/
 
 
 ***
-vgextend storage /dev/sdx1
+  vgextend storage /dev/sdx1
 
-lvextend -L +500M /dev/storage/extra
-(aggiungere spazio sotto-directory)
+  lvextend -L +500M /dev/storage/extra
+  (aggiungere spazio sotto-directory)
 
-vgdisplay
+  vgdisplay
 
-lvdisplay
+  lvdisplay
 
 ***
 
 # creare partizione lvm-thin
 
-lvcreate -L 498G(scegliere spazio) -n data pve
+  lvcreate -L 498G(scegliere spazio) -n data pve
 
-lvconvert --type thin-pool pve/data
+  lvconvert --type thin-pool pve/data
 
 ***
