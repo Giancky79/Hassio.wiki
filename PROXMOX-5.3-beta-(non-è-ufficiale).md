@@ -83,3 +83,4 @@
   lvconvert --type thin-pool pve/data
 
 ***
+https://forum.proxmox.com/threads/create-an-additional-lvm-thin-disk.38733/
