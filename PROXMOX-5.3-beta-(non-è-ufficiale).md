@@ -7,7 +7,7 @@
 # Remove startup message
       * sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
 
-# Aggiungere e formattare disco con proxmox: (provare metodo c)
+# Aggiungere e formattare disco con proxmox
 
 ### Partenza con un hdd vuoto (ad esempio sdb)
 
@@ -15,7 +15,7 @@
 
 ### creare sdb1
 
-  > pvcreate --metadatasize 250k -y -ff /dev/sdb1
+  > pvcreate /dev/sdb1
 
   > pvscan 
 
@@ -44,7 +44,7 @@
 
   > blkid
 
-  > copiare UUID dir creata
+  > copiare UUID
 
   > nano /etc/fstab
 
@@ -54,6 +54,12 @@
 
   > df -hk | grep (dir da verificare)
 
+# creare partizione lvm thin-pool
+ 
+  > lvcreate -L 498G(scegliere spazio) -n extra storage 
+  > (extra - nome qualsiasi, storage - dove crearla, 100G - dimensione qualsiasi)
+
+  > lvconvert --type thin-pool storage/extra
 
 
 
@@ -76,11 +82,6 @@
 
 ***
 
-# creare partizione lvm-thin
-
-  lvcreate -L 498G(scegliere spazio) -n data pve
-
-  lvconvert --type thin-pool pve/data
 
 ***
 https://forum.proxmox.com/threads/create-an-additional-lvm-thin-disk.38733/
