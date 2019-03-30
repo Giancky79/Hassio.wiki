@@ -11,7 +11,25 @@
 
 ### Partenza con un hdd vuoto (ad esempio sdb)
 
+  > cfdisk /dev/sdb
+  > new
+  > write
+
+### creare sdb1
+
+  > vgcreate storage /dev/sdb1
+  > (storage - nome qualsiasi)
+
+
+
+
+
+
+
+
   > sgdisk -N 1 /dev/sdb
+
+
 
 ### creare sdb1
 
@@ -56,7 +74,7 @@
 
 # creare partizione lvm thin-pool
  
-  > lvcreate -L 498G(scegliere spazio) -n extra storage 
+  > lvcreate -L 498G -n extra storage 
   > (extra - nome qualsiasi, storage - dove crearla, 100G - dimensione qualsiasi)
 
   > lvconvert --type thin-pool storage/extra
