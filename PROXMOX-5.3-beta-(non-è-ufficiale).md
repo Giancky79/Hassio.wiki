@@ -1,11 +1,11 @@
 # Disable Commercial Repo
-  >  sed -i "s/^deb/\#deb/" /etc/apt/sources.list.d/pve-enterprise.list
+  > sed -i "s/^deb/\#deb/" /etc/apt/sources.list.d/pve-enterprise.list
 
 # Add PVE Community Repo
-  >  echo "deb http://download.proxmox.com/debian/pve stretch pve-no-subscription" > /etc/apt/sources.list.d/pve-no-enterprise.list
+  > echo "deb http://download.proxmox.com/debian/pve stretch pve-no-subscription" > /etc/apt/sources.list.d/pve-no-enterprise.list
 
 # Remove startup message
-  >  sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
+  > sed -i.bak "s/data.status !== 'Active'/false/g" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service
 
 # Aggiungere e formattare disco con proxmox
 
@@ -17,48 +17,11 @@
  
   > write
 
-### creare sdb1
-
-  > vgcreate storage /dev/sdb1 (storage - nome qualsiasi)
-
-
-
-
-
-
-
-
-  > sgdisk -N 1 /dev/sdb
-
-
-
-### creare sdb1
-
-  > pvcreate /dev/sdb1
-
-  > pvscan 
-
-  > vgcreate storage /dev/sdb1 (storage - nome qualsiasi)
-
-### creare spazio
-  
-  > lvcreate storage --name extra /dev/sdb1 -L 100G (extra - nome qualsiasi, 100G - dimensione qualsiasi)
-
-  > mkfs.ext4 /dev/storage/extra (ext4 - qualsiasi filesystem)  
-
-***
-* Filesystem	Description
-* ext2	        High performance for fixed disk and removable media
-* ext3	        Journaling version of ext2
-* ext4	        Supports larger files and file system sizes
-* vfat	        MS-DOS file system useful when sharing files between Windows and Linux
-* XFS	        High-performance journaling file system
-* Btrfs	        Addresses scalability requirements of large storage systems
-***
+  > mkfs.ext4/xfs -L storage /dev/sdb1
 
   > lsblk -fs (controllo della scelta filesystem)
 
-  > mkdir /mnt/iso
+  > mkdir /mnt/data/iso
 
   > blkid
 
@@ -66,9 +29,11 @@
 
   > nano /etc/fstab
 
-  > UUID="inserire uuid" /mnt/iso ext4 defaults 0 2 (cambiare tipo formattazione)
+  > UUID="inserire uuid" /mnt/data/iso ext4/xfs defaults 0 2 (cambiare tipo formattazione)
 
-  > mount -a (per montare senza avviare)
+  > mount /mnt/data/iso (per montare la directory)
+
+  > umount /mnt/data/iso (per smontare la directory)
 
   > df -hk | grep (dir da verificare)
 
@@ -79,11 +44,7 @@
 
   > lvconvert --type thin-pool storage/extra
 
-
-
-
-
-  > lvextend -L +500M /dev/coco/chops
+  > lvextend -L +500M /dev/storage/extra
 
   > https://unixminx.wordpress.com/2014/09/25/how-to-create-lvm-using-pvcreate-vgcreate-lvcreate-and-lvextend-commands/
 
