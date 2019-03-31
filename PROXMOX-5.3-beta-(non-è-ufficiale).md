@@ -66,3 +66,7 @@
 https://forum.proxmox.com/threads/create-an-additional-lvm-thin-disk.38733/
 
 https://forum.level1techs.com/t/adding-a-second-hdd-to-proxmox/116019/4
+
+pct enter (n.ct)
+passwd root
+mettere psw nuova
