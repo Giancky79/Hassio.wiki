@@ -21,7 +21,7 @@
 
   > lsblk -fs (controllo della scelta filesystem)
 
-  > mkdir /mnt/storage/iso
+  > mkdir /mnt/iso
 
   > blkid
 
@@ -29,11 +29,11 @@
 
   > nano /etc/fstab
 
-  > UUID="inserire uuid" /mnt/storage/iso ext4/xfs defaults 0 2 (cambiare tipo formattazione)
+  > UUID="inserire uuid" /mnt/iso (indicare tipo formattazione - ext4,xfs) defaults 0 2 
 
-  > mount /mnt/storage/iso (per montare la directory)
+  > mount /mnt/iso (per montare la directory)
 
-  > umount /mnt/storage/iso (per smontare la directory)
+  > umount /mnt/iso (per smontare la directory)
 
   > df -hk | grep (dir da verificare)
 
