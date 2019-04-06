@@ -29,7 +29,7 @@
 
   > nano /etc/fstab
 
-  > UUID="inserire uuid" /mnt/iso (indicare tipo formattazione - ext4,xfs) defaults 0 2 
+  > UUID="inserire uuid" /mnt/iso (indicare tipo formattazione - ext4,xfs) defaults,noatime,nonempty,nofail 0 2 
 
   > mount /mnt/iso (per montare la directory)
 
