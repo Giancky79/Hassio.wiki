@@ -75,7 +75,7 @@ https://forum.level1techs.com/t/adding-a-second-hdd-to-proxmox/116019/4
 
 *** proxy
 
-> server {
+ server {
     listen 443;
     server_name pve.mydomain.com;
     
@@ -94,5 +94,5 @@ https://forum.level1techs.com/t/adding-a-second-hdd-to-proxmox/116019/4
 	proxy_set_header Origin http://$host;
 	proxy_set_header Upgrade $http_upgrade;
     }
-> }
+ }
 
