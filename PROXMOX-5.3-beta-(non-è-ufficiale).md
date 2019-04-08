@@ -67,6 +67,35 @@ https://forum.proxmox.com/threads/create-an-additional-lvm-thin-disk.38733/
 
 https://forum.level1techs.com/t/adding-a-second-hdd-to-proxmox/116019/4
 
-pct enter (n.ct)
-passwd root
-mettere psw nuova
+*** Cambiare password CT
+  > da terminale interno proxmox
+  > pct enter (numero container)
+  > passwd root
+  > mettere psw nuova
+
+*** proxy
+
+`
+
+server {
+    listen 443;
+    server_name dominio.duckdns.org;
+    
+    ssl on;
+    ssl_certificate (inserire certificati generati - ad esempio /etc/letsencrypt/live/fullchain.pem);
+    ssl_certificate_key (inserire certificati generati - ad esempio /etc/letsencrypt/live/privkey.pem);
+    
+    proxy_redirect off;
+    location / {
+    	proxy_set_header X-Forwarded-Proto https;
+        proxy_pass https://ip-proxmox:8006;
+        
+        # Enable websockets for the noVNC console to work
+        proxy_http_version 1.1;
+	proxy_set_header Connection $http_connection;
+	proxy_set_header Origin http://$host;
+	proxy_set_header Upgrade $http_upgrade;
+    }
+}
+
+`
