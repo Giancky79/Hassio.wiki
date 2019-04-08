@@ -75,20 +75,18 @@ https://forum.level1techs.com/t/adding-a-second-hdd-to-proxmox/116019/4
 
 *** proxy
 
-`
-
-server {
+> server {
     listen 443;
-    server_name dominio.duckdns.org;
+    server_name pve.mydomain.com;
     
     ssl on;
-    ssl_certificate (inserire certificati generati - ad esempio /etc/letsencrypt/live/fullchain.pem);
-    ssl_certificate_key (inserire certificati generati - ad esempio /etc/letsencrypt/live/privkey.pem);
+    ssl_certificate /etc/nginx/ssl/ssl.crt;
+    ssl_certificate_key /etc/nginx/ssl/ssl.key;
     
     proxy_redirect off;
     location / {
     	proxy_set_header X-Forwarded-Proto https;
-        proxy_pass https://ip-proxmox:8006;
+        proxy_pass https://10.10.10.101:8006;
         
         # Enable websockets for the noVNC console to work
         proxy_http_version 1.1;
@@ -96,6 +94,5 @@ server {
 	proxy_set_header Origin http://$host;
 	proxy_set_header Upgrade $http_upgrade;
     }
-}
+> }
 
-`
