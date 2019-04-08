@@ -78,6 +78,8 @@ https://forum.level1techs.com/t/adding-a-second-hdd-to-proxmox/116019/4
 Copiare in /etc/nginx/sites-available/www.dominio-scelto.conf 
 
 
+***
+
 server {
     listen 443;
     server_name dominioscelto;
@@ -96,5 +98,7 @@ server {
 	proxy_set_header Origin http://$host;
 	proxy_set_header Upgrade $http_upgrade;
     }
- }
+}
 
+
+***
